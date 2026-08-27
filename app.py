@@ -4,7 +4,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
 
-# Configures SQLite locally, or PostgreSQL/MySQL when deployed via DATABASE_URL
+# Configures SQLite locally, or PostgreSQL when deployed via DATABASE_URL
 db_url = os.environ.get('DATABASE_URL', 'sqlite:///addressbook.db')
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
@@ -21,10 +21,10 @@ class Contact(db.Model):
     phone = db.Column(db.String(20), nullable=False)
     email = db.Column(db.String(120), nullable=True)
 
-# Create database tables automatically
 with app.app_context():
     db.create_all()
 
+# 1. View all contacts & Add new contact
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'POST':
@@ -39,6 +39,27 @@ def index():
     
     contacts = Contact.query.all()
     return render_template('index.html', contacts=contacts)
+
+# 2. Delete a contact by ID
+@app.route('/delete/<int:id>')
+def delete_contact(id):
+    contact = Contact.query.get_or_404(id)
+    db.session.delete(contact)
+    db.session.commit()
+    return redirect(url_for('index'))
+
+# 3. Edit an existing contact
+@app.route('/edit/<int:id>', methods=['GET', 'POST'])
+def edit_contact(id):
+    contact = Contact.query.get_or_404(id)
+    if request.method == 'POST':
+        contact.name = request.form['name']
+        contact.phone = request.form['phone']
+        contact.email = request.form['email']
+        db.session.commit()
+        return redirect(url_for('index'))
+    
+    return render_template('edit.html', contact=contact)
 
 if __name__ == '__main__':
     app.run(debug=True)

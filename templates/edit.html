@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Contact</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 0 10px; }
+        form { display: flex; flex-direction: column; gap: 10px; }
+        input, button { padding: 8px; font-size: 16px; }
+        a { display: inline-block; margin-top: 10px; color: #666; }
+    </style>
+</head>
+<body>
+    <h2>Edit Contact #{{ contact.id }}</h2>
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ contact.name }}" required>
+        
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ contact.phone }}" required>
+        
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ contact.email }}">
+        
+        <button type="submit">Save Changes</button>
+    </form>
+    <a href="/">Cancel</a>
+</body>
+</html>

@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <title>Address Book</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 10px; }
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 10px; }
         form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
         input, button { padding: 8px; font-size: 16px; }
-        table { width: 100%; border-collapse: collapse; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
         th { background-color: #f4f4f4; }
+        .btn-delete { color: red; text-decoration: none; margin-left: 8px; }
+        .btn-edit { color: blue; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -21,18 +23,25 @@
         <button type="submit">Add Contact</button>
     </form>
 
-    <h2>Contacts</h2>
+    <h2>Contacts (Total: {{ contacts|length }})</h2>
     <table>
         <tr>
+            <th>ID</th>
             <th>Name</th>
             <th>Phone</th>
             <th>Email</th>
+            <th>Actions</th>
         </tr>
         {% for c in contacts %}
         <tr>
+            <td>{{ c.id }}</td>
             <td>{{ c.name }}</td>
             <td>{{ c.phone }}</td>
             <td>{{ c.email }}</td>
+            <td>
+                <a href="/edit/{{ c.id }}" class="btn-edit">Edit</a>
+                <a href="/delete/{{ c.id }}" class="btn-delete" onclick="return confirm('Delete this contact?');">Delete</a>
+            </td>
         </tr>
         {% endfor %}
     </table>
